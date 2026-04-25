@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: smart-expiry-system
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    disk:
+      name: mysql-data
+      mountPath: /var/lib/mysql
+      sizeGB: 1
+    envVars:
+      - key: APACHE_DOCUMENT_ROOT
+        value: /var/www/html
+
