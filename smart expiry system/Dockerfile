@@ -19,11 +19,11 @@ RUN apt-get update && apt-get install -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Enable Apache mod_rewrite
+# Enable Apache mod_rewrite and PHP 8.1
 RUN a2enmod rewrite
+RUN a2enmod php8.1
 
-# Update Apache default site to allow .htaccess and set DocumentRoot
-RUN sed -i 's|/var/www/html|/var/www/html|g' /etc/apache2/sites-available/000-default.conf
+# Update Apache default site to allow .htaccess overrides
 RUN sed -i 's|AllowOverride None|AllowOverride All|g' /etc/apache2/apache2.conf
 
 # Create MySQL data directory and set permissions
