@@ -22,6 +22,7 @@ RUN apt-get update && apt-get install -y \
 # Enable Apache mod_rewrite and PHP 8.1
 RUN a2enmod rewrite
 RUN a2enmod php8.1
+RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
 # Update Apache default site to allow .htaccess overrides
 RUN sed -i 's|AllowOverride None|AllowOverride All|g' /etc/apache2/apache2.conf
